@@ -179,6 +179,12 @@ BBB PWM → SimpleFOCMini(DRV8313) → [ACS712 A상] → 모터 A상
                                    전압분배 회로 → BBB ADC
 ```
 
+**PWM 구동 방식과 Dead time (v8 추가)**
+- SimpleFOCMini(DRV8313)는 **3PWM + EN** 구조: BBB는 상별 PWM 1개(IN1/IN2/IN3)와 EN 신호만 출력
+- 각 상의 상단/하단 스위치 분리 구동과 **dead time(shoot-through 방지)은 DRV8313 내부 게이트 드라이버가 자동 처리** → BBB PWM 드라이버에서 dead time 설정 불필요
+- 참고: 레퍼런스 프로젝트(SimpleFOC)에도 dead time 로직은 존재하나(`BLDCDriver6PWM`의 `dead_zone`), 상단/하단 스위치를 MCU가 직접 구동하는 **6PWM 경로 전용**. 본 프로젝트는 3PWM 경로(`BLDCDriver3PWM`)만 따름
+- 추후 6PWM 게이트 드라이버(예: DRV8302)로 변경 시 dead time 설정 항목은 다시 필요
+
 ### ACS712 + AS5048A 동시 사용 관련 하드웨어 노트 (v5 추가)
 
 두 센서는 서로 다른 BBB 주변장치(peripheral)를 사용하므로 충돌 없이 동시 동작 가능.
@@ -258,7 +264,8 @@ BBB PWM → SimpleFOCMini(DRV8313) → [ACS712 A상] → 모터 A상
 - Linux PWM subsystem 기반 드라이버 작성
 - 3상 PWM 출력 (U, V, W 각 상)
 - duty cycle 제어 인터페이스 (sysfs)
-- Dead time 설정 (상하단 스위치 동시 ON 방지)
+- EN 핀 제어 (DRV8313 출력 enable/disable)
+- ~~Dead time 설정 (상하단 스위치 동시 ON 방지)~~ → **v8: 삭제.** DRV8313(3PWM 방식)이 칩 내부 게이트 드라이버에서 dead time을 자동 처리하므로 BBB 측에서 설정할 대상 없음 ([4절 SimpleFOCMini 하드웨어 노트](#simplefocmini-v10-채택-관련-하드웨어-노트-v6-추가) 참조)
 
 **ADC 드라이버**
 - Linux IIO(Industrial I/O) subsystem 기반 드라이버 작성
@@ -528,8 +535,11 @@ SocketCAN은 Linux 커널 내장 CAN 프레임워크.
   - 모터 드라이버로 **SimpleFOCMini v1.0**(DRV8313 기반) 채택 확정. 하드웨어 구성표 및 4절에 상세 노트 추가
   - v1.0/v1.1은 DRV8313 전기적 스펙은 동일하나 핀 순서(IN1/IN2/IN3/EN)가 다르므로, 배선 시 v1.0 전용 연결 가이드 참고 필요함을 명시
   - DRV8313 자체엔 전류센스 증폭기가 없다는 점을 확인, ACS712를 드라이버 출력단(3상 선)에 인라인으로 삽입하는 방식(옵션 B)을 채택 — 드라이버는 파워 스위칭 전용, 전류센싱은 ACS712가 독립적으로 담당하는 구조로 역할 분리 확정
-- **v7 (이번 갱신)**:
+- **v7**:
   - AS5048A SPI 드라이버로 실제 모터 각도 읽기에 성공 (2단계 체크포인트 중 SPI 항목 완료 처리)
   - 이 시점에서 **BSW(드라이버) 개발을 일시 중단하고 ASW(FOC 알고리즘) 개발에 먼저 착수**하기로 결정. 2단계의 남은 항목(PWM 드라이버, ACS712 ADC 드라이버)은 보류
   - **결정 배경**: 작성자는 AUTOSAR 기반 개발자로, 3절의 계층 대응 관계상 PWM/ADC 드라이버는 MCAL(BSW), FOC 알고리즘(Clarke/Park/PI/SVPWM)은 SWC(ASW)에 해당. 위치 피드백(θ)을 실제 SPI로 읽는 경로가 이미 확보되었으므로, Clarke/Park 변환과 PI 제어기 같은 순수 연산 로직은 PWM/ADC 하드웨어가 없어도 먼저 설계·구현하고 (필요 시 더미/시뮬레이션 입력으로) 검증을 시작할 수 있다고 판단함. PWM/ADC 드라이버는 FOC 알고리즘 골격이 갖춰진 뒤, 실제 모터 구동/전류 피드백 통합 단계에서 이어서 진행 예정
   - 5절 2단계 체크포인트에 이 순서 변경을 명시하고, 3단계를 "현재 착수 단계"로 표시
+- **v8 (이번 갱신)**:
+  - 2단계 PWM 드라이버 항목에서 **Dead time 설정 삭제**. SimpleFOCMini(DRV8313)는 3PWM + EN 구조로, dead time은 칩 내부 게이트 드라이버가 처리함을 확인. 대신 EN 핀 제어 항목 추가
+  - 4절 SimpleFOCMini 하드웨어 노트에 PWM 구동 방식(3PWM vs 6PWM)과 dead time 관계 설명 추가
