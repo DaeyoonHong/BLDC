@@ -55,14 +55,16 @@ P4를 진행하려면 정해야 할 것을 한곳에 모았다. 각 항목의 **
 - **배경:** DRV8313 입력 범위는 8–35 V. Vdc는 변조 선형 한계(SinePWM Vdc/2)와 전압 한계(Q09)의 기준이다. SimpleFOC 기본값은 `DEF_POWER_SUPPLY 12.0f` (`common/defaults.h:4`, 확인함).
 - **정할 것:** 실제로 쓸 전원 장치와 전압
 - **제안:** 12 V (SimpleFOC 기본값과 같아 레퍼런스 동작과 비교하기 쉬움)
-- **결정:**
+- **결정:** 제안 수용 (2026-12-18). Vdc 12 V
 
 ### Q02. PWM 3채널·EN 핀 배정
 
 - **배경:** 3상은 eHRPWM 출력 3개가 필요하다. 한 모듈 안의 A/B 채널은 시간 기준을 공유하고, 모듈이 다르면 동기화(C01)가 필요하다. 기존 SPI0 오버레이가 P9_17/18/21/22를 쓴다.
 - **정할 것:** 어느 eHRPWM 모듈·채널과 헤더 핀을 쓸지, EN에 쓸 GPIO
-- **제안 (확인 필요):** EHRPWM1A(P9_14), EHRPWM1B(P9_16), EHRPWM2A(P8_19). 핀 번호는 기억에 의존한 것이라 C02에서 BBB 핀맵으로 확인해야 한다. EHRPWM0은 P9_21/22가 SPI0과 겹친다.
-- **결정:**
+- **eHRPWM 핀 (BBB 문서 7장):** EHRPWM0 P9_22/21·P9_31/29, EHRPWM1 P9_14/16·P8_36/34, EHRPWM2 P8_19/13 (A/B 순)
+- **제안:** P9_14, P9_16, P8_19 (EHRPWM1A/1B, 2A), EN은 P9_15
+- **주의:** SimpleFOCMini v1.0은 v1.1·v2.3과 헤더 핀 순서가 다름. 배선은 v1.0 보드 실크 기준
+- **결정:** 제안 수용 (2026-12-18). PWM P9_14·P9_16·P8_19, EN P9_15
 
 ---
 
@@ -228,6 +230,6 @@ SRS 작성 때 원본 문서에 없던 것을 새로 도출한 요구사항(출�
 
 | ID | 확인할 것 | 쓰이는 곳 | 결과 |
 |---|---|---|---|
-| C01 | eHRPWM 모듈 간 3상 동기화 방법 (TBCLK sync)과 `pwm-tiehrpwm`의 `pwm_apply_atomic()` 지원 여부 | Q04, Q11, Q12 | |
-| C02 | BBB 핀맵에서 eHRPWM 출력 핀과 EN GPIO 후보가 SPI0 오버레이·기본 장치(HDMI 등)와 겹치지 않는지 | Q02 | |
-| C03 | GM2804 데이터시트의 정격 전류·전압과 상저항 | Q09, Q14 | |
+| C01 | 1) eHRPWM 모듈 간 3상 동기화 방법 (TBCLK sync)<br>2) `pwm-tiehrpwm`의 `pwm_apply_atomic()` 지원 여부 | Q04, Q11, Q12 | |
+| C02 | 1) eHRPWM 출력 핀 위치<br>2) EN GPIO 후보<br>3) SPI0·기본 장치(HDMI 등)와 충돌 여부<br>4) DRV8313 입력의 3.3 V 호환 | Q02 | 1) 확인 ([7장](https://docs.beagle.cc/boards/beaglebone/black/ch07.html))<br>2) P9_15 (GPIO1_16)<br>3) 충돌 없음 (BBB `pinmux-pins`, 2026-12-18)<br>4) 호환 (DRV8313 V_IH 2.2 V, 데이터시트 SLVSBA5D) |
+| C03 | GM2804 데이터시트에서<br>1) 정격 전류<br>2) 정격 전압<br>3) 상저항 | Q09, Q14 | |
