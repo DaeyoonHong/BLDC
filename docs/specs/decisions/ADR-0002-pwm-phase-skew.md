@@ -10,7 +10,7 @@
 
 ## 배경
 
-3상은 EHRPWM1A·1B와 EHRPWM2A에 배정했다(P4 design.md 3.1절). 같은 모듈의 A/B는 카운터를 공유하지만 모듈이 다르면 카운터가 따로 돈다.
+3상은 EHRPWM1A·1B와 EHRPWM2A에 배정했다(P4 design.md 3.2.1절). 같은 모듈의 A/B는 카운터를 공유하지만 모듈이 다르면 카운터가 따로 돈다.
 
 확인한 사실 (Linux v6.12 소스):
 - `drivers/pwm/pwm-tiehrpwm.c`는 동기화 레지스터(TBPHS, SYNCOSEL, PHSEN)를 쓰지 않는다.

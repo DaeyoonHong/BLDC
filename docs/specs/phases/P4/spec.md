@@ -163,7 +163,7 @@ VER-003은 단계 완료 시 `verification.md` 전체를 검사하는 것으로 
 |---|---|---|
 | eHRPWM 3개 모듈 간 3상 동기화 방법 (TBCLK sync) | PWM-002, TBD-2 | 표준 드라이버는 동기화 설정 없음, TBCLK 모듈별 개별 클럭 → 정렬 안 함 (ADR-0002) |
 | `pwm-tiehrpwm`의 `pwm_apply_atomic()` 지원 여부 | PWM-003, PERF-004, O3 | 미지원. 갱신 경로에 lock·지연 없음, `pm_runtime_get/put_sync` 호출 (ADR-0008). 갱신 소요 시간 실측은 AT-P4-12 |
-| PWM 3채널·EN GPIO 핀먹스가 기존 SPI0 오버레이와 겹치지 않는지 | MAINT-001 (MAINT-002는 P6에서 최종 확인) | 겹치지 않음. BBB `pinmux-pins`에서 P9_14·P9_16·P8_19·P9_15 미사용 확인 (`design.md` 3.1절) |
+| PWM 3채널·EN GPIO 핀먹스가 기존 SPI0 오버레이와 겹치지 않는지 | MAINT-001 (MAINT-002는 P6에서 최종 확인) | 겹치지 않음. BBB `pinmux-pins`에서 P9_14·P9_16·P8_19·P9_15 미사용 확인 (`design.md` 3.2.1절) |
 | DRV8313 입력이 BBB 3.3 V 신호를 받는지 | PWM-001, PWM-005 | 호환. V_IH 최소 2.2 V (DRV8313 데이터시트 SLVSBA5D) |
 | GM2804 정격 | SAFE-001, TBD-7 | 부하 전류 0.8 A @10 V, 내부 저항 9 Ω ±5 % (상저항 여부 미표기 → 측정 예정) |
 

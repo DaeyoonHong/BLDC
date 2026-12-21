@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="670" viewBox="0 0 680 670" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title>P4 모듈 아키텍처 (AUTOSAR 계층 형식)</title>
+<rect x="0" y="0" width="680" height="670" fill="#FFFFFF"/>
+<rect x="40" y="20" width="600" height="40" rx="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="340" y="40.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">사용자 공간: 명령 도구 (ioctl)</text>
+<rect x="40" y="76" width="600" height="150" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="56" y="96" font-size="14" fill="#3C3489" font-weight="500" text-anchor="start" dominant-baseline="central">ASW 응용 계층 (asw/)</text>
+<rect x="56" y="112" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="108.0" y="130" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">core</text>
+<text x="108.0" y="148" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">공개 API</text>
+<rect x="172" y="112" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="224.0" y="130" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">state</text>
+<text x="224.0" y="148" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">상태·고장 판단</text>
+<rect x="288" y="112" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="340.0" y="130" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">motion</text>
+<text x="340.0" y="148" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">move, 개루프</text>
+<rect x="404" y="112" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="456.0" y="130" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">loop</text>
+<text x="456.0" y="148" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">loopFOC</text>
+<rect x="520" y="112" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="572.0" y="130" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">modulation</text>
+<text x="572.0" y="148" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">SinePWM</text>
+<rect x="56" y="176" width="568" height="34" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="340" y="193" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">라이브러리: math (Q 포맷, sin LUT) · transform (좌표 변환)</text>
+<rect x="40" y="240" width="600" height="44" rx="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="340" y="262.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">RTE 상당 경계 (include/): core API · HAL ops · ioctl 정의</text>
+<rect x="40" y="298" width="600" height="300" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="56" y="318" font-size="14" fill="#085041" font-weight="500" text-anchor="start" dominant-baseline="central">BSW (bsw/kernel/)</text>
+<text x="56" y="340" font-size="12" fill="#0F6E56" font-weight="400" text-anchor="start" dominant-baseline="central">서비스 계층</text>
+<text x="56" y="424" font-size="12" fill="#0F6E56" font-weight="400" text-anchor="start" dominant-baseline="central">ECU 추상화 계층</text>
+<text x="56" y="500" font-size="12" fill="#0F6E56" font-weight="400" text-anchor="start" dominant-baseline="central">MCAL 상당: 리눅스 커널 서브시스템</text>
+<rect x="56" y="352" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="108.0" y="370" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">thread</text>
+<text x="108.0" y="388" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">SCHED_FIFO</text>
+<rect x="172" y="352" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="224.0" y="370" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">watchdog</text>
+<text x="224.0" y="388" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">루프 정지 감시</text>
+<rect x="288" y="352" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="340.0" y="370" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">stats</text>
+<text x="340.0" y="388" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">주기 통계</text>
+<rect x="404" y="352" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="456.0" y="370" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">cdev</text>
+<text x="456.0" y="388" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">ioctl</text>
+<rect x="520" y="352" width="104" height="52" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="572.0" y="370" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">driver</text>
+<text x="572.0" y="388" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">probe·종료</text>
+<rect x="56" y="436" width="278" height="44" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="195.0" y="458.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">hal_pwm (PWM·EN)</text>
+<rect x="346" y="436" width="278" height="44" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="485.0" y="458.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">hal_time</text>
+<rect x="56" y="512" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="108.0" y="532.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">PWM</text>
+<rect x="172" y="512" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="224.0" y="532.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">GPIO</text>
+<rect x="288" y="512" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+<text x="340.0" y="532.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">ktime·kthread</text>
+<rect x="404" y="512" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#878787" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="456.0" y="532.0" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">SPI (P5)</text>
+<rect x="520" y="512" width="104" height="40" rx="6" fill="#FFFFFF" stroke="#878787" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="572.0" y="532.0" font-size="12" fill="#5E5E5E" font-weight="400" text-anchor="middle" dominant-baseline="central">IIO ADC (P6)</text>
+<text x="340" y="578" font-size="12" fill="#085041" font-weight="400" text-anchor="middle" dominant-baseline="central">ASW → BSW는 HAL ops로만, BSW → ASW는 core API로만</text>
+<rect x="40" y="612" width="600" height="40" rx="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="340" y="632.0" font-size="14" fill="#2C2C2C" font-weight="500" text-anchor="middle" dominant-baseline="central">하드웨어: AM335x eHRPWM1·2, GPIO1_16 (SPI0·ADC는 이후 단계)</text>
+</svg>
